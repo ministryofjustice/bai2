@@ -1,9 +1,13 @@
+from bai2.exceptions import ParsingException
 from bai2.helpers import IteratorHelper
 from bai2.parsers import Bai2FileParser
 from bai2.writers import Bai2FileWriter
 
 
 def parse_from_lines(lines, **kwargs):
+    lines = list(lines)
+    if not lines:
+        raise ParsingException('Empty BAI2 file: no records found')
     helper = IteratorHelper(lines)
     parser = Bai2FileParser(helper, **kwargs)
     return parser.parse()

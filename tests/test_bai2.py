@@ -2,6 +2,7 @@ import pathlib
 from unittest import TestCase
 
 from bai2 import bai2
+from bai2.exceptions import ParsingException
 from bai2.models import Bai2File
 from tests.test_writers import Bai2FileWriterTestCase
 
@@ -142,6 +143,18 @@ class ParseTestCase(TestCase):
         original_stripped = '\n'.join(s.strip() for s in original.splitlines() if s.strip())
 
         self.assertEqual(original_stripped, from_model)
+
+    def test_parse_empty_string_raises_parsing_exception(self):
+        with self.assertRaises(ParsingException):
+            bai2.parse_from_string('')
+
+    def test_parse_blank_lines_string_raises_parsing_exception(self):
+        with self.assertRaises(ParsingException):
+            bai2.parse_from_string('  \n\n  \n')
+
+    def test_parse_empty_lines_raises_parsing_exception(self):
+        with self.assertRaises(ParsingException):
+            bai2.parse_from_lines([])
 
 
 class WriteTestCase(TestCase):
