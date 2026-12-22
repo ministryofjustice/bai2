@@ -156,6 +156,11 @@ class ParseTestCase(TestCase):
         with self.assertRaises(ParsingException):
             bai2.parse_from_lines([])
 
+    def test_parse_generator_from_lines(self):
+        with self.open_test_file('citi_example') as f:
+            parsed = bai2.parse_from_lines((line.strip() for line in f if line.strip()))
+        self.assertTrue(isinstance(parsed, Bai2File))
+
 
 class WriteTestCase(TestCase):
     def test_write(self):
